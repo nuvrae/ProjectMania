@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://s1s6cmqnyfbo"]
+
+[ext_resource type="Script" uid="uid://qvbve85glo8t" path="res://mania/files/scenes/shared/globaloverlay.gd" id="1_lx6kf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8a132"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qjbe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qae3"]
+
+[node name="GlobalOverlay" type="Control" unique_id=714622134]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_lx6kf")
+
+[node name="PerformanceMetrics" type="Label" parent="." unique_id=32463017]
+custom_minimum_size = Vector2(346, 78)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -351.0
+offset_top = -148.0
+offset_right = -5.0
+offset_bottom = -70.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 20
+text = "FPS: X
+Frame Time: XX.XXms
+Process Time: XX.XXms"
+horizontal_alignment = 2
+
+[node name="Socials" type="HBoxContainer" parent="." unique_id=1275132956]
+custom_minimum_size = Vector2(303, 65)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -148.0
+offset_right = 303.0
+offset_bottom = -83.0
+grow_vertical = 0
+theme_override_constants/separation = -6
+
+[node name="Discord" type="Button" parent="Socials" unique_id=1998245006]
+custom_minimum_size = Vector2(64.5, 64.5)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_constants/icon_max_width = 53
+icon = SubResource("AtlasTexture_8a132")
+flat = true
+
+[node name="Twitter" type="Button" parent="Socials" unique_id=2089525491]
+custom_minimum_size = Vector2(64.5, 64.5)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_constants/icon_max_width = 53
+icon = SubResource("AtlasTexture_7qjbe")
+flat = true
+
+[node name="Youtube" type="Button" parent="Socials" unique_id=789913042]
+custom_minimum_size = Vector2(64.5, 64.5)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_constants/icon_max_width = 53
+icon = SubResource("AtlasTexture_1qae3")
+flat = true

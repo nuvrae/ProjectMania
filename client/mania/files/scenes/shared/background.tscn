@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b1svmpaos1i67"]
+
+[ext_resource type="Script" uid="uid://cgiuqiev60ek2" path="res://mania/files/scenes/shared/background.gd" id="1_clrfq"]
+
+[node name="Background" type="Control" unique_id=69617338]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_clrfq")
+
+[node name="BG" type="TextureRect" parent="." unique_id=230768612]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 3
+
+[node name="BackgroundParticles" type="CPUParticles2D" parent="." unique_id=1166583894]
+position = Vector2(960, 540)
+amount = 90
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cqgce5f7pk47g"]
+
+[ext_resource type="Script" uid="uid://d1ekijg0sa465" path="res://mania/files/scenes/interfaces/titlescreen/titlescreen.gd" id="1_dps3a"]
+
+[node name="TitleScreen" type="Control" unique_id=1243098970]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_dps3a")
+
+[node name="LegalNotices" type="Label" parent="." unique_id=1710694070]
+layout_mode = 0
+offset_left = 5.0
+offset_right = 351.0
+offset_bottom = 37.0
+theme_override_font_sizes/font_size = 16
+text = "© 202X Nuvrae │ Licensed under MIT
+POWERED BY GODOT X.X.X"
+
+[node name="BuildInfo" type="Label" parent="." unique_id=1617428290]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -351.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = 42.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 16
+text = "PROJECT.MANIA STABLE/BETA VX.X.X
+PLATFORM: X"
+horizontal_alignment = 2
+
+[node name="StartPrompt" type="Label" parent="." unique_id=1485871024]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -173.0
+offset_top = -142.5
+offset_right = 173.0
+offset_bottom = -97.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "
+PRESS ANYWHERE TO START"
+horizontal_alignment = 1
+vertical_alignment = 1

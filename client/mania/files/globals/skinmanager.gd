@@ -1,0 +1,196 @@
+extends Node
+
+# ========== OVERVIEW ==============
+## SKIN MANAGER:
+## - Skin Manager is Project.Mania's centralized system for managing built-in and imported skins.
+## It handles and manages the skin registry, skin extraction, and skin loading for runtime use.
+## It does everything skin-related here.
+# ==================================
+
+# ======== SKIN REGISTRY ===========
+## The skin registry is a centralized collection of bundled and imported skins
+## designed to reduce loading times and provide easy accessibility and lookup for skins.
+var skin_registry: Dictionary = {}
+# =================================
+
+# ========== FUNCTIONS =============
+# GENERAL FUNCTIONS:
+func _init():
+	_initialize_skin_registry()
+
+# CUSTOM FUNCTIONS:
+#region INITIALIZATION
+## INITIALIZATION:
+## Initializes and loads the skin registry for runtime use.
+## (Main Function)
+func _initialize_skin_registry():
+	# Check if a skin registry file already exists in storage
+	if FileAccess.file_exists(PathRegistry.SKIN_REGISTRY):
+		# If it does simply load the one in storage
+		skin_registry = ToolkitUtilities.load_json(PathRegistry.SKIN_REGISTRY, TYPE_DICTIONARY)
+		# Ensure each skin in the registry is still valid
+		_ensure_skin_registry()
+		# Return early
+		return
+	# Otherwise create a new skin registry from scratch
+	
+	# Gather all the bundled and imported skins in storage
+	var bundled_skins_files = ToolkitUtilities.get_files_on_dir_recursive(PathRegistry.BUNDLED_SKINS)
+	var imported_skins_files = ToolkitUtilities.get_files_on_dir_recursive(PathRegistry.IMPORTED_SKINS)
+	# Combine the two in one massive collection
+	var skin_files = bundled_skins_files + imported_skins_files
+	
+	# Scan through the massive skin collection and register each skin to the to the skin registry
+	for file_path in skin_files:
+		# Filter out files that doesn't contain a skin's manifest file
+		if file_path.get_file() != "manifest.json":
+			continue
+		
+		# Retrieve the skin ID from the name of the skin's folder
+		var skin_id = file_path.get_base_dir().get_file()
+		
+		# Convert the IDs of bundled skins into integer values for easy differentiation
+		if file_path.begins_with(PathRegistry.BUNDLED_SKINS):
+			skin_id = int(skin_id)
+		
+		# Register skin to the skin registry
+		register_skin(skin_id)
+## INITIALIZATION:
+## Ensures all skins registered in the skin registry are valid and isn't outdated.
+## (Core Function)
+func _ensure_skin_registry():
+	# Iterate through all the registered skins in the registry
+	for skin_id in skin_registry.keys():
+		# Construct the path to the skin's folder
+		var skin_path: String = ""
+		if skin_registry[skin_id]["type"] == &"bundled":
+			skin_path = PathRegistry.BUNDLED_SKINS.path_join( str(skin_id) )
+		else:
+			skin_path = PathRegistry.IMPORTED_SKINS.path_join(skin_id)
+		
+		# Check whether the skin still exists in storage 
+		if not DirAccess.dir_exists_absolute(skin_path):
+			# Remove it from the registry if it doesn't exist anymore
+			unregister_skin(skin_id)
+			continue
+		
+		# Retrieve the manifest hashes recorded in the registry and stored on disk
+		var registered_hash = skin_registry[str(skin_id)]["manifest_hash"]
+		var storage_hash = FileAccess.get_sha256( skin_path.path_join("manifest.json") )
+		
+		# Check whether the stored manifest has changed since registration
+		if storage_hash != registered_hash:
+			# Refresh the skin's registry entry to reflect the updated manifest
+			unregister_skin(skin_id)
+			register_skin(skin_id)
+#endregion
+
+#region REGISTRATION
+## REGISTRATION:
+## Registers a skin in the skin registry
+## (Operation Function)
+func register_skin(skin_id: Variant):
+	# Return early if the skin has been registered already
+	if skin_registry.has(skin_id):
+		push_warning(("[Project.Mania]: Failed to register a skin to the skin registy with the ID of '%s'! " +
+		"This skin has already been registered!") % skin_id)
+		return
+	
+	# Construct the path to the skin's folder using the specified skin ID
+	var skin_path: String = ""
+	# Store the skin's category based on its ID type
+	var skin_type: StringName = ""
+	
+	# Integer IDs represent bundled skins, while string IDs represent imported skins
+	if skin_id is int:
+		skin_path = PathRegistry.BUNDLED_SKINS.path_join( str(skin_id) )
+		skin_type = &"bundled"
+	elif skin_id is String:
+		skin_path = PathRegistry.IMPORTED_SKINS.path_join(skin_id)
+		skin_type = &"imported"
+	else:
+		push_error(("[Project.Mania]: Failed to register a skin to the skin registry with the ID of '%s'! " + 
+		"It appears to be unsupported and doesn't belong to bundled or imported skins!") % skin_id)
+		return
+	
+	# Construct the path leading to the skin's manifest file
+	var manifest_path = skin_path.path_join("manifest.json")
+	
+	# Ensure the skin's manifest file actually exists in storage
+	if not FileAccess.file_exists(manifest_path):
+		push_error(("[Project.Mania]: Failed to register a skin to the skin registry with the ID of '%s'! " + 
+		"There appears to be no manifest file found in the skin's folder!") % skin_id)
+		return
+	
+	# Load the skin's manifest file
+	var manifest = ToolkitUtilities.load_json(manifest_path, TYPE_DICTIONARY)
+	
+	# Before proceeding, validate whether the manifest file actually contains the required values
+	if not _is_manifest_valid(manifest, ManiaConstant.SKIN_FORMAT):
+		push_error(("[Project.Mania]: Failed to register a skin to the skin registry with the ID of '%s'! " + 
+		"It contains an invalid manifest file!") % skin_id)
+		return
+	
+	# Construct the skin's registry entry
+	var skin_entry: Dictionary = {
+		"manifest_hash": FileAccess.get_sha256(manifest_path),
+		"manifest": manifest,
+		"type": skin_type,
+		"skin_path": skin_path
+	}
+	# Add the skin entry to the registry, indexed by its ID
+	skin_registry[skin_id] = skin_entry
+	
+	# Save and update the skin registry file in storage
+	_save_skin_registry()
+## REGISTRATION:
+## Removes a skin from the skin registry.
+## (Operation Function)
+func unregister_skin(skin_id: Variant):
+	# Ensure the skin is actually registered in the registry
+	if not skin_registry.has(skin_id):
+		push_error(("[Project.Mania]: You tried removing a nonexistent skin with the ID '%s' from the skin registry! " + 
+		"It doesn't quite work that way! Please provide a valid skin!") % skin_id)
+		return
+	
+	# Remove the skin from the registry
+	skin_registry.erase(skin_id)
+	# Save and update the skin registry file in storage
+	_save_skin_registry()
+#endregion
+# ==================================
+
+# ========== UTILITIES =============
+#region UTILITIES
+## UTILITIES:
+## Validates a skin's manifest file and ensures it has the required contents.
+## (Utility Function)
+func _is_manifest_valid(manifest: Dictionary, expected_format: Dictionary) -> bool:
+	# Validate each key against the expected manifest format
+	for key in expected_format:
+		# Ensure the manifest contains the required key
+		if not manifest.has(key):
+			return false
+		
+		# Recursively validate nested dictionaries
+		if expected_format[key] is Dictionary and not expected_format[key].is_empty():
+			if not _is_manifest_valid(manifest[key], expected_format[key]):
+				return false
+	
+	# The manifest satisfies the expected format
+	return true
+## UTILITIES:
+## Saves the current skin registry into storage for persistance.
+## (Utility Function)
+func _save_skin_registry():
+	# Ensure the cache directory exists before attempting to save
+	ToolkitUtilities.ensure_dir_exists(PathRegistry.CACHE)
+	
+	# Save the skin registry into storage
+	var file = FileAccess.open(PathRegistry.SKIN_REGISTRY, FileAccess.WRITE)
+	if file:
+		var json_string = JSON.stringify(skin_registry, "\t")
+		file.store_string(json_string)
+		file.close()
+#endregion
+# ==================================

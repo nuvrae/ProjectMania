@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cbkic6k0rfp2p"]
+
+[ext_resource type="Script" uid="uid://bbim31lids1rx" path="res://mania/files/scenes/maniahub.gd" id="1_i0r5g"]
+
+[node name="ManiaHub" type="Control" unique_id=1359394452]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+script = ExtResource("1_i0r5g")

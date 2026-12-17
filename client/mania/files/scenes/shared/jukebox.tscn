@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://dotlargulu68l"]
+
+[ext_resource type="Script" uid="uid://dqm5s4i2lsl6a" path="res://mania/files/scenes/shared/jukebox.gd" id="1_5o7fr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fxw0y"]
+bg_color = Color(0, 0, 0, 0.73333335)
+border_width_top = 2
+border_color = Color(0.38431373, 0.38431373, 0.38431373, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxw0y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5o7fr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x78sj"]
+
+[node name="Jukebox" type="Control" unique_id=1340499485]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_5o7fr")
+
+[node name="Backdrop" type="Panel" parent="." unique_id=1943737812]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -82.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_fxw0y")
+
+[node name="Title" type="Label" parent="." unique_id=120158907]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -66.0
+offset_right = -1325.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "Title"
+
+[node name="Artist" type="Label" parent="." unique_id=122826626]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -36.0
+offset_right = -1325.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 20
+text = "by Artist"
+
+[node name="Play" type="Button" parent="." unique_id=828406214]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -19.0
+offset_top = -46.0
+offset_right = 19.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_constants/icon_max_width = 30
+icon = SubResource("AtlasTexture_fxw0y")
+flat = true
+
+[node name="Previous" type="Button" parent="." unique_id=250594148]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -69.0
+offset_top = -46.0
+offset_right = -31.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_constants/icon_max_width = 23
+icon = SubResource("AtlasTexture_5o7fr")
+flat = true
+
+[node name="Next" type="Button" parent="." unique_id=638965368]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -46.0
+offset_right = 74.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_constants/icon_max_width = 23
+icon = SubResource("AtlasTexture_x78sj")
+flat = true
+
+[node name="PlaybackSlider" type="HSlider" parent="." unique_id=1846668405]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -342.0
+offset_top = -70.0
+offset_right = 344.0
+offset_bottom = -54.0
+grow_horizontal = 2
+grow_vertical = 0
+max_value = 1.0
+step = 0.001
+
+[connection signal="pressed" from="Play" to="." method="toggle_playlist_playback"]
+[connection signal="pressed" from="Previous" to="." method="previous_song"]
+[connection signal="pressed" from="Next" to="." method="next_song"]
+[connection signal="drag_ended" from="PlaybackSlider" to="." method="_on_playback_dragged"]

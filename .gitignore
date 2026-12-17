@@ -14,3 +14,13 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
+
+# Windows-generated files
+desktop.ini
+**/desktop.ini
+Thumbs.db
+**/Thumbs.db
+ehthumbs.db
+**/ehthumbs.db
+IconCache.db
+**/IconCache.db

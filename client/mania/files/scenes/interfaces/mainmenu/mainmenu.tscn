@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://n25e0qunxr0u"]
+
+[ext_resource type="Script" uid="uid://bd8tt0si5iv0f" path="res://mania/files/scenes/interfaces/mainmenu/mainmenu.gd" id="1_mjsun"]
+[ext_resource type="Texture2D" uid="uid://8a4kdccnqg10" path="res://mania/appicon.png" id="2_rnnkp"]
+[ext_resource type="Script" uid="uid://dgai4e6c8ft8g" path="res://mania/files/scenes/interfaces/mainmenu/menu_btn.gd" id="4_c7i8p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mjsun"]
+bg_color = Color(0, 0, 0, 0.73333335)
+border_width_bottom = 2
+border_color = Color(0.38431373, 0.38431373, 0.38431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6lfxk"]
+content_margin_left = 20.0
+content_margin_right = 4.0
+bg_color = Color(0.16078432, 0.16078432, 0.16078432, 0.73333335)
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7i8p"]
+content_margin_left = 20.0
+content_margin_right = 4.0
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.72156864)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7rdfi"]
+content_margin_left = 20.0
+content_margin_right = 4.0
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.7058824)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wyec"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wiwo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftqsc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6xskj"]
+content_margin_left = 120.0
+content_margin_right = 120.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_color = Color(0.38431373, 0.38431373, 0.38431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4wyec"]
+content_margin_left = 120.0
+content_margin_right = 120.0
+bg_color = Color(0.18359044, 0.18359044, 0.18359044, 0.72156864)
+border_width_left = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3hj32"]
+content_margin_left = 120.0
+content_margin_right = 120.0
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.59607846)
+border_width_left = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2wiwo"]
+bg_color = Color(0, 0, 0, 0.8117647)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ftqsc"]
+bg_color = Color(0.13725491, 0.13725491, 0.13725491, 0.827451)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mm3v1"]
+bg_color = Color(0.06666667, 0.06666667, 0.06666667, 0.84313726)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MainMenu" type="Control" unique_id=1946327781]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_mjsun")
+
+[node name="NavigationBar" type="Panel" parent="." unique_id=1808833462]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -72.5
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mjsun")
+
+[node name="Buttons" type="HBoxContainer" parent="NavigationBar" unique_id=659742693]
+layout_mode = 0
+offset_left = 11.0
+offset_right = 940.5
+offset_bottom = 72.5
+theme_override_constants/separation = 0
+
+[node name="Settings" type="Button" parent="NavigationBar/Buttons" unique_id=261201163]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/icon_max_width = 27
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_6lfxk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c7i8p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7rdfi")
+text = "Settings"
+icon = SubResource("AtlasTexture_4wyec")
+
+[node name="Home" type="Button" parent="NavigationBar/Buttons" unique_id=1874655112]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/icon_max_width = 27
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_6lfxk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c7i8p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7rdfi")
+text = "Home"
+icon = SubResource("AtlasTexture_2wiwo")
+
+[node name="Editor" type="Button" parent="NavigationBar/Buttons" unique_id=2100369415]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/icon_max_width = 27
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_6lfxk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c7i8p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7rdfi")
+text = "Editor"
+icon = SubResource("AtlasTexture_ftqsc")
+
+[node name="UserAccount" type="Button" parent="NavigationBar" unique_id=1516437907]
+custom_minimum_size = Vector2(375, 0)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_bottom = 72.5
+grow_horizontal = 0
+theme_override_constants/h_separation = 15
+theme_override_constants/icon_max_width = 45
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_6xskj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4wyec")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3hj32")
+text = "Username"
+icon = ExtResource("2_rnnkp")
+alignment = 0
+
+[node name="MainContent" type="VBoxContainer" parent="." unique_id=1787311855]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 153.59998
+offset_top = -270.0
+offset_right = 813.6
+offset_bottom = 330.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.85, 0.85)
+theme_override_constants/separation = 15
+
+[node name="GameName" type="RichTextLabel" parent="MainContent" unique_id=1874123996]
+custom_minimum_size = Vector2(0, 107.25)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(1000, 0)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30980393)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 10
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "PROJECT[color=#42CEC7].MANIA[/color]"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Play" type="Button" parent="MainContent" unique_id=2093903393]
+custom_minimum_size = Vector2(660, 107.25)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(1000, 0)
+offset_transform_pivot_ratio = Vector2(1, 0.5)
+offset_transform_visual_only = false
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_2wiwo")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ftqsc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mm3v1")
+text = "PLAY"
+script = ExtResource("4_c7i8p")
+
+[node name="Skins" type="Button" parent="MainContent" unique_id=674362717]
+custom_minimum_size = Vector2(660, 107.25)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(1000, 0)
+offset_transform_pivot_ratio = Vector2(1, 0.5)
+offset_transform_visual_only = false
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_2wiwo")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ftqsc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mm3v1")
+text = "SKINS"
+script = ExtResource("4_c7i8p")
+
+[node name="Import" type="Button" parent="MainContent" unique_id=1557276799]
+custom_minimum_size = Vector2(660, 107.25)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(1000, 0)
+offset_transform_pivot_ratio = Vector2(1, 0.5)
+offset_transform_visual_only = false
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_2wiwo")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ftqsc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mm3v1")
+text = "IMPORT"
+script = ExtResource("4_c7i8p")
+
+[node name="Exit" type="Button" parent="MainContent" unique_id=2027898622]
+custom_minimum_size = Vector2(660, 107.25)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(1000, 0)
+offset_transform_pivot_ratio = Vector2(1, 0.5)
+offset_transform_visual_only = false
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_2wiwo")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ftqsc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mm3v1")
+text = "EXIT"
+script = ExtResource("4_c7i8p")
+
+[connection signal="mouse_entered" from="MainContent/Play" to="MainContent/Play" method="_on_hover"]
+[connection signal="mouse_exited" from="MainContent/Play" to="MainContent/Play" method="_on_unhover"]
+[connection signal="mouse_entered" from="MainContent/Skins" to="MainContent/Skins" method="_on_hover"]
+[connection signal="mouse_exited" from="MainContent/Skins" to="MainContent/Skins" method="_on_unhover"]
+[connection signal="mouse_entered" from="MainContent/Import" to="MainContent/Import" method="_on_hover"]
+[connection signal="mouse_exited" from="MainContent/Import" to="MainContent/Import" method="_on_unhover"]
+[connection signal="mouse_entered" from="MainContent/Exit" to="MainContent/Exit" method="_on_hover"]
+[connection signal="mouse_exited" from="MainContent/Exit" to="MainContent/Exit" method="_on_unhover"]
