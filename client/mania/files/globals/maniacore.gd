@@ -8,6 +8,8 @@ extends Node
 # ==============================
 
 # ========= GLOBAL STATE ============
+## Stores and tracks the name of the screen currently active in the ManiaHub
+var current_hub_screen: String = ""
 # ===================================
 
 # ========= GLOBAL DATA =============

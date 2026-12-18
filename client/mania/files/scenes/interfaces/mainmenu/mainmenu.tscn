@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://n25e0qunxr0u"]
 
-[ext_resource type="Script" uid="uid://bd8tt0si5iv0f" path="res://mania/files/scenes/interfaces/mainmenu/mainmenu.gd" id="1_mjsun"]
+[ext_resource type="Script" uid="uid://cpnx2lm7iwygd" path="res://mania/files/scenes/interfaces/mainmenu/mainmenu.gd" id="1_mjsun"]
 [ext_resource type="Texture2D" uid="uid://8a4kdccnqg10" path="res://mania/appicon.png" id="2_rnnkp"]
 [ext_resource type="Script" uid="uid://dgai4e6c8ft8g" path="res://mania/files/scenes/interfaces/mainmenu/menu_btn.gd" id="4_c7i8p"]
 
@@ -120,7 +120,7 @@ offset_right = 940.5
 offset_bottom = 72.5
 theme_override_constants/separation = 0
 
-[node name="Settings" type="Button" parent="NavigationBar/Buttons" unique_id=261201163]
+[node name="Settings" type="Button" parent="NavigationBar/Buttons" unique_id=261201163 groups=["NavigationButtons"]]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 theme_override_constants/icon_max_width = 27
@@ -131,7 +131,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_7rdfi")
 text = "Settings"
 icon = SubResource("AtlasTexture_4wyec")
 
-[node name="Home" type="Button" parent="NavigationBar/Buttons" unique_id=1874655112]
+[node name="Home" type="Button" parent="NavigationBar/Buttons" unique_id=1874655112 groups=["NavigationButtons"]]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 theme_override_constants/icon_max_width = 27
@@ -142,7 +142,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_7rdfi")
 text = "Home"
 icon = SubResource("AtlasTexture_2wiwo")
 
-[node name="Editor" type="Button" parent="NavigationBar/Buttons" unique_id=2100369415]
+[node name="Editor" type="Button" parent="NavigationBar/Buttons" unique_id=2100369415 groups=["NavigationButtons"]]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 theme_override_constants/icon_max_width = 27
@@ -153,7 +153,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_7rdfi")
 text = "Editor"
 icon = SubResource("AtlasTexture_ftqsc")
 
-[node name="UserAccount" type="Button" parent="NavigationBar" unique_id=1516437907]
+[node name="UserAccount" type="Button" parent="NavigationBar" unique_id=1516437907 groups=["NavigationButtons"]]
 custom_minimum_size = Vector2(375, 0)
 layout_mode = 1
 anchors_preset = 1
@@ -188,7 +188,7 @@ grow_vertical = 2
 scale = Vector2(0.85, 0.85)
 theme_override_constants/separation = 15
 
-[node name="GameName" type="RichTextLabel" parent="MainContent" unique_id=1874123996]
+[node name="GameName" type="RichTextLabel" parent="MainContent" unique_id=1874123996 groups=["MainContent"]]
 custom_minimum_size = Vector2(0, 107.25)
 layout_mode = 2
 offset_transform_enabled = true
@@ -203,7 +203,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Play" type="Button" parent="MainContent" unique_id=2093903393]
+[node name="Play" type="Button" parent="MainContent" unique_id=2093903393 groups=["MainContent"]]
 custom_minimum_size = Vector2(660, 107.25)
 layout_mode = 2
 offset_transform_enabled = true
@@ -217,7 +217,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_mm3v1")
 text = "PLAY"
 script = ExtResource("4_c7i8p")
 
-[node name="Skins" type="Button" parent="MainContent" unique_id=674362717]
+[node name="Skins" type="Button" parent="MainContent" unique_id=674362717 groups=["MainContent"]]
 custom_minimum_size = Vector2(660, 107.25)
 layout_mode = 2
 offset_transform_enabled = true
@@ -231,7 +231,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_mm3v1")
 text = "SKINS"
 script = ExtResource("4_c7i8p")
 
-[node name="Import" type="Button" parent="MainContent" unique_id=1557276799]
+[node name="Import" type="Button" parent="MainContent" unique_id=1557276799 groups=["MainContent"]]
 custom_minimum_size = Vector2(660, 107.25)
 layout_mode = 2
 offset_transform_enabled = true
@@ -245,7 +245,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_mm3v1")
 text = "IMPORT"
 script = ExtResource("4_c7i8p")
 
-[node name="Exit" type="Button" parent="MainContent" unique_id=2027898622]
+[node name="Exit" type="Button" parent="MainContent" unique_id=2027898622 groups=["MainContent"]]
 custom_minimum_size = Vector2(660, 107.25)
 layout_mode = 2
 offset_transform_enabled = true

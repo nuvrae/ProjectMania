@@ -5,11 +5,6 @@ extends Control
 var loaded_interfaces: Dictionary = {}
 # ======================================
 
-# ========== STATE ==============
-## Stores and tracks the name of the screen currently being active.
-var current_screen: String = ""
-# ===============================
-
 # ========== FUNCTIONS ================
 # GENERAL FUNCTIONS:
 func _ready():
@@ -18,7 +13,7 @@ func _ready():
 func _input(event):
 	# Transitioning from the titlescreen to the mainmenu
 	if event is InputEventMouse and event.is_pressed():
-		if current_screen == "titlescreen":
+		if ManiaCore.current_hub_screen == "titlescreen":
 			_enter_mainmenu()
 
 # CUSTOM FUNCTIONS:
@@ -38,7 +33,7 @@ func _initialize_hub():
 ## (Operation Function)
 func _enter_hub():
 	# Update the screen tracker
-	current_screen = "titlescreen"
+	ManiaCore.current_hub_screen = "titlescreen"
 	
 	# Create a dedicated transition overlay that sits on top of everything
 	var transition_overlay = ColorRect.new()
@@ -73,7 +68,7 @@ func _enter_hub():
 ## (Operation Function)
 func _enter_mainmenu():
 	# Update the screen tracker
-	current_screen = "mainmenu"
+	ManiaCore.current_hub_screen = "mainmenu"
 	
 	# Retrieve the nodes required for the transition
 	var music_visualizer = loaded_interfaces["musicvisualizer"]

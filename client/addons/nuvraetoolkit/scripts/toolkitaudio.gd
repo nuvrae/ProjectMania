@@ -144,6 +144,9 @@ extends Node
 ##
 ## - Adding or retrieving an effect from an Audio Bus requires its
 ## exact bus name and a valid effect index.
+##
+## - is_channel_busy() normally returns a boolean value, but will return a null 
+## value if it encounters an invalid channel idx or audio group.
 # ============================
 
 # ========= CONFIG ==============
@@ -258,8 +261,8 @@ func play_on_channel(
 	else:
 		target_channel = audio_channels[audio_group][channel_idx]
 	
-	# Exit early if an audio source is already playing through our target channel
-	if target_channel.playing:
+	# Exit early if the target channel is already active or busy
+	if is_channel_busy(audio_group, channel_idx):
 		push_error(("[Toolkit]: Channel %d inside the %s audio group is already playing an audio! " +
 		"Stop the current playback first before assigning a new audio source")
 		% [channel_idx, audio_group])
@@ -297,7 +300,7 @@ func stop_channel_playback(
 	var target_channel = audio_channels[audio_group][channel_idx]
 	
 	# Exit early if the channel isn't actually active or playing anything
-	if not target_channel.playing or target_channel.stream == null:
+	if not is_channel_busy(audio_group, channel_idx):
 		push_warning(("[Toolkit]: Channel %s: You tried stopping a channel that's actually inactive! " +
 		"Skipping operation.")
 		% channel_idx)
@@ -325,7 +328,7 @@ func toggle_channel_playback(
 	var target_channel = audio_channels[audio_group][channel_idx]
 	
 	# Exit early if the channel isn't actually active or playing anything
-	if target_channel.stream == null:
+	if not is_channel_busy(audio_group, channel_idx):
 		push_warning(("[Toolkit]: Channel %s: You tried toggling the playback of a channel that isn't actually active!" +
 		"Skipping operation.")
 		% channel_idx)
@@ -507,7 +510,7 @@ func get_playback_progress(
 	var target_channel = audio_channels[audio_group][channel_idx]
 	
 	# Exit early if the channel isn't actually active or playing anything
-	if not target_channel.playing or target_channel.stream == null:
+	if not is_channel_busy(audio_group, channel_idx):
 		push_warning(("[Toolkit]: Channel %s: You tried retrieving the playback progress of a channel that isn't active! " +
 		"Skipping operation.")
 		% channel_idx)
@@ -539,7 +542,7 @@ func change_playback_progress(
 	var target_channel = audio_channels[audio_group][channel_idx]
 	
 	# Exit early if the channel isn't actually active or playing anything
-	if not target_channel.playing or target_channel.stream == null:
+	if not is_channel_busy(audio_group, channel_idx):
 		push_warning(("[Toolkit]: Channel %s: You tried changing the playback progress of a channel that isn't active! " +
 		"Skipping operation.")
 		% channel_idx)
@@ -735,6 +738,34 @@ func get_available_channels(
 	
 	# Return all the available non-busy channels we encountered
 	return available_channels
+## UTILITIES:
+## Checks if a specified audio channel within an audio group is currently active or busy
+## (NOTE: It returns a null value as an invalid value)
+## (Utility Function)
+func is_channel_busy(
+	audio_group: String, # The audio group containing the requested channel
+	channel_idx: int # The identifier used to locate the requested audio channel
+) -> Variant:
+	# Normalize the audio group name to lowercase to ensure case-insensitive matching
+	audio_group = audio_group.to_lower()
+	
+	# Exit early if the channel cannot be found in its designated audio group
+	if not channel_exists(audio_group, channel_idx):
+		push_warning(("[Project.Mania]: It appears that the audio channel '%s' inside the " + 
+		"audio group '%s' appears to be nonexistent! Please check for any typos and " + 
+		"ensure that you've typed the correct channel idx and audio group!") % 
+		[channel_idx, audio_group])
+		return null
+	
+	# Retrieve the audio channel from the audio channels registry
+	var target_channel = audio_channels[audio_group][channel_idx]
+	
+	# Check if the specified audio channel is active or playing anything
+	if target_channel.playing and target_channel.stream != null:
+		return true
+	
+	# Return false if the channel isn't active or busy
+	return false
 #endregion
 # ========================================
 

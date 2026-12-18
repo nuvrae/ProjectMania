@@ -19,6 +19,7 @@ extends Control
 # GENERAL FUNCTIONS
 func _ready():
 	_initialize_assets()
+	ensure_content_offscreen()
 
 # CUSTOM FUNCTIONS:
 #region INITIALIZATION
@@ -28,18 +29,10 @@ func _ready():
 ## (Operation Function)
 func _initialize_assets():
 	## Applying fonts:
-	# NAVIGATION BAR:
-	AssetManager.apply_font(settings_btn, "oxanium_bold")
-	AssetManager.apply_font(home_btn, "oxanium_bold")
-	AssetManager.apply_font(editor_btn, "oxanium_bold")
-	AssetManager.apply_font(user_account_btn, "oxanium_bold")
-	
-	# MAIN CONTENT:
-	AssetManager.apply_font(game_name, "oxanium_bold")
-	AssetManager.apply_font(play_btn, "oxanium_bold")
-	AssetManager.apply_font(skins_btn, "oxanium_bold")
-	AssetManager.apply_font(import_btn, "oxanium_bold")
-	AssetManager.apply_font(exit_btn, "oxanium_bold")
+	for navigation_button in get_tree().get_nodes_in_group("NavigationButtons"):
+		AssetManager.apply_font(navigation_button, "oxanium_bold")
+	for main_content in get_tree().get_nodes_in_group("MainContent"):
+		AssetManager.apply_font(main_content, "oxanium_bold")
 	## Applying textures
 	AssetManager.apply_atlas_region(settings_btn.icon, "gui_icons", "gui_icons.json", "settings")
 	AssetManager.apply_atlas_region(home_btn.icon, "gui_icons", "gui_icons.json", "home")
@@ -81,5 +74,28 @@ func enter_mainmenu():
 	
 	# Play the intro animation
 	ToolkitAnimator.play_animation(intro_mainmenu, 1, "title_to_mainmenu_intro_mainmenu")
+#endregion
+#region UI
+## UI:
+## Ensures that the main content is positioned off screen regardless of any screen size
+## while the player is in the titlescreen.
+## (Operation Function)
+func ensure_content_offscreen():
+	# Wait for the game to process to ensure that the ManiaHub has enough time to
+	# initialize itself and the current hub screen value.
+	await get_tree().process_frame
+	
+	# For the time the player is in the titlescreen, ensure that the main contents
+	# is positioned off screen regardless of any screen size
+	while ManiaCore.current_hub_screen == "titlescreen":
+		# Retrieve the player's current screen size
+		var screen_size = get_viewport().get_visible_rect().size
+		
+		# Use the screen size to position the main contents off screen
+		for main_content in get_tree().get_nodes_in_group("MainContent"):
+			main_content.offset_transform_position.x = screen_size.x / 2
+		
+		# Wait for the game to process before proceeding with the loop
+		await get_tree().process_frame
 #endregion
 # =====================================

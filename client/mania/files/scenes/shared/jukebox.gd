@@ -66,6 +66,10 @@ func initialize_assets():
 ## Updates the jukebox UI to reflect the current active song track in the jukebox playlist.
 ## (Operation Function)
 func _update_song_info():
+	# Exit early if the jukebox playlist is empty
+	if ManiaCore.jukebox_playlist.is_empty():
+		return
+	
 	song_title.text = ManiaCore.jukebox_playlist[
 		current_jukebox_song_idx].get("title", "Unknown")
 	song_artist.text = "by %s" % [ 
@@ -76,6 +80,12 @@ func _update_song_info():
 func _display_song_progress():
 	# Exit early if the jukebox channel is paused
 	if is_channel_paused:
+		return
+	# Exit early if the jukebox playlist is empty
+	if ManiaCore.jukebox_playlist.is_empty():
+		return
+	# Exit early if the jukebox channel isn't actually playing anything
+	if not ToolkitAudio.is_channel_busy("music", ManiaConfig.JUKEBOX_CHANNEL):
 		return
 	
 	# Retrieve the playback progress of the current active song track
@@ -109,8 +119,10 @@ func next_song():
 		_update_song_info()
 		return
 	
-	# Stop the playback of the current track
-	ToolkitAudio.stop_channel_playback("music", ManiaConfig.JUKEBOX_CHANNEL)
+	# Stop the playback of the current track only if the jukebox channel 
+	# is actually playing something
+	if ToolkitAudio.is_channel_busy("music", ManiaConfig.JUKEBOX_CHANNEL):
+		ToolkitAudio.stop_channel_playback("music", ManiaConfig.JUKEBOX_CHANNEL)
 	
 	# Wrap around to the first track if we reach the very end of the jukebox playlist
 	if current_jukebox_song_idx >= (ManiaCore.jukebox_playlist.size() - 1):
@@ -140,8 +152,10 @@ func previous_song():
 		_update_song_info()
 		return
 	
-	# Stop the playback of the current track
-	ToolkitAudio.stop_channel_playback("music", ManiaConfig.JUKEBOX_CHANNEL)
+	# Stop the playback of the current track only if the jukebox channel 
+	# is actually playing something
+	if ToolkitAudio.is_channel_busy("music", ManiaConfig.JUKEBOX_CHANNEL):
+		ToolkitAudio.stop_channel_playback("music", ManiaConfig.JUKEBOX_CHANNEL)
 	
 	# Wrap around to the last track if the current track is the first in the playlist
 	if current_jukebox_song_idx <= 0:
