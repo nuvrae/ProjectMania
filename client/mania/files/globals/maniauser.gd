@@ -4,8 +4,8 @@ extends Node
 var settings: Dictionary = {
 	"version": 0,
 	"audio": {
-		"jukebox_volume": 1.0,
-		"music_volume": 1.0,
+		"jukebox_volume": 0.5,
+		"music_volume": 0.7,
 		"sound_volume": 1.0,
 		"hitsound_volume": 1.0
 	},

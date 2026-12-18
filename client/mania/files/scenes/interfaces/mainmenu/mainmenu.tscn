@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://n25e0qunxr0u"]
 
 [ext_resource type="Script" uid="uid://cpnx2lm7iwygd" path="res://mania/files/scenes/interfaces/mainmenu/mainmenu.gd" id="1_mjsun"]
+[ext_resource type="Script" uid="uid://7t5lmw8k7bym" path="res://mania/files/scenes/interfaces/mainmenu/navigation_btn.gd" id="2_7rdfi"]
 [ext_resource type="Texture2D" uid="uid://8a4kdccnqg10" path="res://mania/appicon.png" id="2_rnnkp"]
 [ext_resource type="Script" uid="uid://dgai4e6c8ft8g" path="res://mania/files/scenes/interfaces/mainmenu/menu_btn.gd" id="4_c7i8p"]
 
@@ -130,6 +131,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_c7i8p")
 theme_override_styles/hover = SubResource("StyleBoxFlat_7rdfi")
 text = "Settings"
 icon = SubResource("AtlasTexture_4wyec")
+script = ExtResource("2_7rdfi")
 
 [node name="Home" type="Button" parent="NavigationBar/Buttons" unique_id=1874655112 groups=["NavigationButtons"]]
 custom_minimum_size = Vector2(160, 0)
@@ -141,6 +143,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_c7i8p")
 theme_override_styles/hover = SubResource("StyleBoxFlat_7rdfi")
 text = "Home"
 icon = SubResource("AtlasTexture_2wiwo")
+script = ExtResource("2_7rdfi")
 
 [node name="Editor" type="Button" parent="NavigationBar/Buttons" unique_id=2100369415 groups=["NavigationButtons"]]
 custom_minimum_size = Vector2(160, 0)
@@ -152,6 +155,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_c7i8p")
 theme_override_styles/hover = SubResource("StyleBoxFlat_7rdfi")
 text = "Editor"
 icon = SubResource("AtlasTexture_ftqsc")
+script = ExtResource("2_7rdfi")
 
 [node name="UserAccount" type="Button" parent="NavigationBar" unique_id=1516437907 groups=["NavigationButtons"]]
 custom_minimum_size = Vector2(375, 0)
@@ -171,6 +175,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_3hj32")
 text = "Username"
 icon = ExtResource("2_rnnkp")
 alignment = 0
+script = ExtResource("2_7rdfi")
 
 [node name="MainContent" type="VBoxContainer" parent="." unique_id=1787311855]
 layout_mode = 1
@@ -259,6 +264,10 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_mm3v1")
 text = "EXIT"
 script = ExtResource("4_c7i8p")
 
+[connection signal="mouse_entered" from="NavigationBar/Buttons/Settings" to="NavigationBar/Buttons/Settings" method="_on_hover"]
+[connection signal="mouse_entered" from="NavigationBar/Buttons/Home" to="NavigationBar/Buttons/Home" method="_on_hover"]
+[connection signal="mouse_entered" from="NavigationBar/Buttons/Editor" to="NavigationBar/Buttons/Editor" method="_on_hover"]
+[connection signal="mouse_entered" from="NavigationBar/UserAccount" to="NavigationBar/UserAccount" method="_on_hover"]
 [connection signal="mouse_entered" from="MainContent/Play" to="MainContent/Play" method="_on_hover"]
 [connection signal="mouse_exited" from="MainContent/Play" to="MainContent/Play" method="_on_unhover"]
 [connection signal="mouse_entered" from="MainContent/Skins" to="MainContent/Skins" method="_on_hover"]

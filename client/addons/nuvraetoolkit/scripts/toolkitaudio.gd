@@ -60,7 +60,10 @@ extends Node
 # ToolkitAudio.play_on_channel(preload("res://audio/theme.ogg"), "music")
 ##
 ## - Play an audio source with a pitch level of 2.0:
-# ToolkitAudio.play_on_channel(preload("res://audio/theme.ogg"), "music", 0, 2.0)
+# ToolkitAudio.play_on_channel(preload("res://audio/theme.ogg"), "music", 0, false, 2.0)
+##
+## - Play an audio source that overrides the audio playback of the first music channel
+# ToolkitAudio.play_on_channel(preload("res://audio/theme.ogg"), "music", true)
 ##
 ## - Stop playback from the first music channel:
 # ToolkitAudio.stop_channel_playback("music", 0)
@@ -107,6 +110,9 @@ extends Node
 ## - Audio sources are duplicated before being assigned to audio channels,
 ## preventing playback-specific modifications from directly affecting
 ## the original AudioStream resource.
+##
+## - The override playback parameter determines whether to override the current 
+## audio playback of the specified audio channel.
 ##
 ## - The pitch parameter determines the playback pitch of the assigned
 ## audio source. Its default value is 1.0, representing normal pitch.
@@ -226,6 +232,7 @@ func play_on_channel(
 	audio: AudioStream, # The provided audio source
 	audio_group: String, # The audio group containing the requested channel
 	channel_idx: int = -1, # The index used to locate the requested audio channel
+	override_playback: bool = false, # Whether to override the target channel's current audio playback
 	pitch: float = 1.0 # An additional pitch value to apply to the audio playback
 ):
 	# Normalize the audio group name to lowercase to ensure case-insensitive matching
@@ -262,11 +269,12 @@ func play_on_channel(
 		target_channel = audio_channels[audio_group][channel_idx]
 	
 	# Exit early if the target channel is already active or busy
-	if is_channel_busy(audio_group, channel_idx):
-		push_error(("[Toolkit]: Channel %d inside the %s audio group is already playing an audio! " +
-		"Stop the current playback first before assigning a new audio source")
-		% [channel_idx, audio_group])
-		return
+	if not override_playback:
+		if is_channel_busy(audio_group, channel_idx):
+			push_error(("[Toolkit]: Channel %d inside the %s audio group is already playing an audio! " +
+			"Stop the current playback first before assigning a new audio source")
+			% [channel_idx, audio_group])
+			return
 	
 	# Exit early if the provided audio source isn't valid
 	if audio == null:

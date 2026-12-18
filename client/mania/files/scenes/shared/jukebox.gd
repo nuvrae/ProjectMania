@@ -30,6 +30,8 @@ var is_channel_paused: bool = false
 func _ready():
 	initialize_assets()
 	next_song()
+	# Listen for any changes in the user settings
+	ManiaUser.settings_updated.connect(_on_user_settings_updated)
 	# Connect the jukebox channel's finished signal to automatically play the next track upon completion
 	ToolkitAudio.connect_channel_signal("music", ManiaConfig.JUKEBOX_CHANNEL, "finished", next_song)
 	# Listen for any dragging in the playback slider
@@ -192,4 +194,25 @@ func _on_playback_dragged(_v):
 	# Update the playback position of the current song track active in the jukebox playlist
 	ToolkitAudio.change_playback_progress("music", ManiaConfig.JUKEBOX_CHANNEL, playback_slider.value)
 #endregion
+#region USER SETTINGS
+## USER SETTINGS:
+## A collection of settings we're actively observing for changes.
+## Used to filter incoming setting updates and ignore irrelevant ones.
+var observed_settings: Array = ["jukebox_volume"]
+
+## USER SETTINGS:
+## Called when the user's settings has been modified
+## (Signal Function)
+func _on_user_settings_updated(updated_setting: String):
+	# Check if the updated setting is something we're actively listening for
+	# and not a request to synchronize all settings.
+	if not updated_setting in observed_settings and updated_setting != "all":
+		# Not our setting, not our business
+		return 
+	
+	# Retrieve the settings we're only interested in, don't bring bs
+	var jukebox_volume = ManiaUser.settings.get("audio", {}).get("jukebox_volume", 1.0)
+	
+	# Apply the newly updated settings
+	ToolkitAudio.change_channel_volume("music", ManiaConfig.JUKEBOX_CHANNEL, jukebox_volume)
 # ====================================
