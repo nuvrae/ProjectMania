@@ -65,6 +65,15 @@ func _ensure_map_registry():
 		var map_path: String = ""
 		if map_registry[map_id]["type"] == &"bundled":
 			map_path = PathRegistry.BUNDLED_MAPS.path_join( str(map_id) )
+			
+			# Convert and normalize the map ID into an integer value
+			var bundled_map_id = int(map_id)
+			# Reassign the original registry entry to the new converted map ID
+			map_registry[bundled_map_id] = map_registry[map_id]
+			# Remove the original registry entry
+			map_registry.erase(map_id)
+			# And update the map ID to match the converted map ID
+			map_id = bundled_map_id
 		else:
 			map_path = PathRegistry.IMPORTED_MAPS.path_join(map_id)
 		
@@ -75,7 +84,7 @@ func _ensure_map_registry():
 			continue
 		
 		# Retrieve the manifest hashes recorded in the registry and stored on disk
-		var registered_hash = map_registry[str(map_id)]["manifest_hash"]
+		var registered_hash = map_registry[map_id]["manifest_hash"]
 		var storage_hash = FileAccess.get_sha256( map_path.path_join("manifest.json") )
 		
 		# Check whether the stored manifest has changed since registration
@@ -83,6 +92,23 @@ func _ensure_map_registry():
 			# Refresh the map's registry entry to reflect the updated manifest
 			unregister_map(map_id)
 			register_map(map_id)
+	
+	# Retrieve all bundled map files in storage
+	var bundled_maps_files = ToolkitUtilities.get_files_on_dir_recursive(PathRegistry.BUNDLED_MAPS)
+	
+	# Scan through each bundled map files to ensure new content gets put in the map registry
+	for file_path in bundled_maps_files:
+		# Filter out files that doesn't contain a map's manifest file
+		if file_path.get_file() != "manifest.json":
+			continue
+		
+		# Retrieve the map ID from the name of the map's folder and convert it to an integer value
+		var map_id = int(file_path.get_base_dir().get_file())
+		
+		# Register the map
+		# (Register map already handles duplicate map registration and will only
+		# add any maps that isn't registered yet)
+		register_map(map_id)
 #endregion
 
 #region REGISTRATION
@@ -105,6 +131,7 @@ func register_map(map_id: Variant):
 	if map_id is int:
 		map_path = PathRegistry.BUNDLED_MAPS.path_join( str(map_id) )
 		map_type = &"bundled"
+		print(map_type)
 	elif map_id is String:
 		map_path = PathRegistry.IMPORTED_MAPS.path_join(map_id)
 		map_type = &"imported"

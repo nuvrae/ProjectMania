@@ -65,6 +65,15 @@ func _ensure_skin_registry():
 		var skin_path: String = ""
 		if skin_registry[skin_id]["type"] == &"bundled":
 			skin_path = PathRegistry.BUNDLED_SKINS.path_join( str(skin_id) )
+			
+			# Convert and normalize the skin ID into an integer value
+			var bundled_skin_id = int(skin_id)
+			# Reassign the original registry entry to the new converted skin ID
+			skin_registry[bundled_skin_id] = skin_registry[skin_id]
+			# Remove the original registry entry
+			skin_registry.erase(skin_id)
+			# And update the skin ID to match the converted skin ID
+			skin_id = bundled_skin_id
 		else:
 			skin_path = PathRegistry.IMPORTED_SKINS.path_join(skin_id)
 		
@@ -75,7 +84,7 @@ func _ensure_skin_registry():
 			continue
 		
 		# Retrieve the manifest hashes recorded in the registry and stored on disk
-		var registered_hash = skin_registry[str(skin_id)]["manifest_hash"]
+		var registered_hash = skin_registry[skin_id]["manifest_hash"]
 		var storage_hash = FileAccess.get_sha256( skin_path.path_join("manifest.json") )
 		
 		# Check whether the stored manifest has changed since registration
@@ -83,6 +92,23 @@ func _ensure_skin_registry():
 			# Refresh the skin's registry entry to reflect the updated manifest
 			unregister_skin(skin_id)
 			register_skin(skin_id)
+	
+	# Retrieve all bundled skin files in storage
+	var bundled_skins_files = ToolkitUtilities.get_files_on_dir_recursive(PathRegistry.BUNDLED_SKINS)
+	
+	# Scan through each bundled skin files to ensure new content gets put in the skin registry
+	for file_path in bundled_skins_files:
+		# Filter out files that doesn't contain a skin's manifest file
+		if file_path.get_file() != "manifest.json":
+			continue
+		
+		# Retrieve the skin ID from the name of the skin's folder and convert it to an integer value
+		var skin_id = int(file_path.get_base_dir().get_file())
+		
+		# Register the skin
+		# (Register skin already handles duplicate skin registration and will only
+		# add any skins that isn't registered yet)
+		register_skin(skin_id)
 #endregion
 
 #region REGISTRATION
