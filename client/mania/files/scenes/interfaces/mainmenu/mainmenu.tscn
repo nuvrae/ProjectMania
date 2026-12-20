@@ -1,65 +1,6 @@
 [gd_scene format=3 uid="uid://n25e0qunxr0u"]
 
 [ext_resource type="Script" uid="uid://cpnx2lm7iwygd" path="res://mania/files/scenes/interfaces/mainmenu/mainmenu.gd" id="1_mjsun"]
-[ext_resource type="Script" uid="uid://7t5lmw8k7bym" path="res://mania/files/scenes/interfaces/mainmenu/navigation_btn.gd" id="2_7rdfi"]
-[ext_resource type="Texture2D" uid="uid://8a4kdccnqg10" path="res://mania/appicon.png" id="2_rnnkp"]
-[ext_resource type="Script" uid="uid://dgai4e6c8ft8g" path="res://mania/files/scenes/interfaces/mainmenu/menu_btn.gd" id="4_c7i8p"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mjsun"]
-bg_color = Color(0, 0, 0, 0.73333335)
-border_width_bottom = 2
-border_color = Color(0.38431373, 0.38431373, 0.38431373, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6lfxk"]
-content_margin_left = 20.0
-content_margin_right = 4.0
-bg_color = Color(0.16078432, 0.16078432, 0.16078432, 0.73333335)
-draw_center = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7i8p"]
-content_margin_left = 20.0
-content_margin_right = 4.0
-bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.72156864)
-border_width_left = 2
-border_width_right = 2
-border_width_bottom = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7rdfi"]
-content_margin_left = 20.0
-content_margin_right = 4.0
-bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.7058824)
-border_width_left = 2
-border_width_right = 2
-border_width_bottom = 2
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4wyec"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2wiwo"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ftqsc"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6xskj"]
-content_margin_left = 120.0
-content_margin_right = 120.0
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 2
-border_color = Color(0.38431373, 0.38431373, 0.38431373, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4wyec"]
-content_margin_left = 120.0
-content_margin_right = 120.0
-bg_color = Color(0.18359044, 0.18359044, 0.18359044, 0.72156864)
-border_width_left = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3hj32"]
-content_margin_left = 120.0
-content_margin_right = 120.0
-bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.59607846)
-border_width_left = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2wiwo"]
 bg_color = Color(0, 0, 0, 0.8117647)
@@ -106,77 +47,6 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_mjsun")
 
-[node name="NavigationBar" type="Panel" parent="." unique_id=1808833462]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = -72.5
-grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_mjsun")
-
-[node name="Buttons" type="HBoxContainer" parent="NavigationBar" unique_id=659742693]
-layout_mode = 0
-offset_left = 11.0
-offset_right = 940.5
-offset_bottom = 72.5
-theme_override_constants/separation = 0
-
-[node name="Settings" type="Button" parent="NavigationBar/Buttons" unique_id=261201163 groups=["NavigationButtons"]]
-custom_minimum_size = Vector2(160, 0)
-layout_mode = 2
-theme_override_constants/icon_max_width = 27
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_6lfxk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_c7i8p")
-theme_override_styles/hover = SubResource("StyleBoxFlat_7rdfi")
-text = "Settings"
-icon = SubResource("AtlasTexture_4wyec")
-script = ExtResource("2_7rdfi")
-
-[node name="Home" type="Button" parent="NavigationBar/Buttons" unique_id=1874655112 groups=["NavigationButtons"]]
-custom_minimum_size = Vector2(160, 0)
-layout_mode = 2
-theme_override_constants/icon_max_width = 27
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_6lfxk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_c7i8p")
-theme_override_styles/hover = SubResource("StyleBoxFlat_7rdfi")
-text = "Home"
-icon = SubResource("AtlasTexture_2wiwo")
-script = ExtResource("2_7rdfi")
-
-[node name="Editor" type="Button" parent="NavigationBar/Buttons" unique_id=2100369415 groups=["NavigationButtons"]]
-custom_minimum_size = Vector2(160, 0)
-layout_mode = 2
-theme_override_constants/icon_max_width = 27
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBoxFlat_6lfxk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_c7i8p")
-theme_override_styles/hover = SubResource("StyleBoxFlat_7rdfi")
-text = "Editor"
-icon = SubResource("AtlasTexture_ftqsc")
-script = ExtResource("2_7rdfi")
-
-[node name="UserAccount" type="Button" parent="NavigationBar" unique_id=1516437907 groups=["NavigationButtons"]]
-custom_minimum_size = Vector2(375, 0)
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -420.0
-offset_bottom = 72.5
-grow_horizontal = 0
-theme_override_constants/h_separation = 15
-theme_override_constants/icon_max_width = 45
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxFlat_6xskj")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_4wyec")
-theme_override_styles/hover = SubResource("StyleBoxFlat_3hj32")
-text = "Username"
-icon = ExtResource("2_rnnkp")
-alignment = 0
-script = ExtResource("2_7rdfi")
-
 [node name="MainContent" type="VBoxContainer" parent="." unique_id=1787311855]
 layout_mode = 1
 anchors_preset = 8
@@ -193,7 +63,7 @@ grow_vertical = 2
 scale = Vector2(0.85, 0.85)
 theme_override_constants/separation = 15
 
-[node name="GameName" type="RichTextLabel" parent="MainContent" unique_id=1874123996 groups=["MainContent"]]
+[node name="GameName" type="RichTextLabel" parent="MainContent" unique_id=1874123996]
 custom_minimum_size = Vector2(0, 107.25)
 layout_mode = 2
 offset_transform_enabled = true
@@ -208,7 +78,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Play" type="Button" parent="MainContent" unique_id=2093903393 groups=["MainContent"]]
+[node name="Play" type="Button" parent="MainContent" unique_id=2093903393]
 custom_minimum_size = Vector2(660, 107.25)
 layout_mode = 2
 offset_transform_enabled = true
@@ -220,9 +90,8 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_2wiwo")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ftqsc")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mm3v1")
 text = "PLAY"
-script = ExtResource("4_c7i8p")
 
-[node name="Skins" type="Button" parent="MainContent" unique_id=674362717 groups=["MainContent"]]
+[node name="Skins" type="Button" parent="MainContent" unique_id=674362717]
 custom_minimum_size = Vector2(660, 107.25)
 layout_mode = 2
 offset_transform_enabled = true
@@ -234,9 +103,8 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_2wiwo")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ftqsc")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mm3v1")
 text = "SKINS"
-script = ExtResource("4_c7i8p")
 
-[node name="Import" type="Button" parent="MainContent" unique_id=1557276799 groups=["MainContent"]]
+[node name="Import" type="Button" parent="MainContent" unique_id=1557276799]
 custom_minimum_size = Vector2(660, 107.25)
 layout_mode = 2
 offset_transform_enabled = true
@@ -248,9 +116,8 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_2wiwo")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ftqsc")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mm3v1")
 text = "IMPORT"
-script = ExtResource("4_c7i8p")
 
-[node name="Exit" type="Button" parent="MainContent" unique_id=2027898622 groups=["MainContent"]]
+[node name="Exit" type="Button" parent="MainContent" unique_id=2027898622]
 custom_minimum_size = Vector2(660, 107.25)
 layout_mode = 2
 offset_transform_enabled = true
@@ -262,17 +129,13 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_2wiwo")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ftqsc")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mm3v1")
 text = "EXIT"
-script = ExtResource("4_c7i8p")
 
-[connection signal="mouse_entered" from="NavigationBar/Buttons/Settings" to="NavigationBar/Buttons/Settings" method="_on_hover"]
-[connection signal="mouse_entered" from="NavigationBar/Buttons/Home" to="NavigationBar/Buttons/Home" method="_on_hover"]
-[connection signal="mouse_entered" from="NavigationBar/Buttons/Editor" to="NavigationBar/Buttons/Editor" method="_on_hover"]
-[connection signal="mouse_entered" from="NavigationBar/UserAccount" to="NavigationBar/UserAccount" method="_on_hover"]
-[connection signal="mouse_entered" from="MainContent/Play" to="MainContent/Play" method="_on_hover"]
-[connection signal="mouse_exited" from="MainContent/Play" to="MainContent/Play" method="_on_unhover"]
-[connection signal="mouse_entered" from="MainContent/Skins" to="MainContent/Skins" method="_on_hover"]
-[connection signal="mouse_exited" from="MainContent/Skins" to="MainContent/Skins" method="_on_unhover"]
-[connection signal="mouse_entered" from="MainContent/Import" to="MainContent/Import" method="_on_hover"]
-[connection signal="mouse_exited" from="MainContent/Import" to="MainContent/Import" method="_on_unhover"]
-[connection signal="mouse_entered" from="MainContent/Exit" to="MainContent/Exit" method="_on_hover"]
-[connection signal="mouse_exited" from="MainContent/Exit" to="MainContent/Exit" method="_on_unhover"]
+[connection signal="mouse_entered" from="MainContent/Play" to="." method="_play_button_feedback" flags=18 binds= ["hover"]]
+[connection signal="mouse_exited" from="MainContent/Play" to="." method="_play_button_feedback" flags=18 binds= ["unhover"]]
+[connection signal="pressed" from="MainContent/Play" to="." method="_handle_mainmenu_actions" flags=18]
+[connection signal="mouse_entered" from="MainContent/Skins" to="." method="_play_button_feedback" flags=18 binds= ["hover"]]
+[connection signal="mouse_exited" from="MainContent/Skins" to="." method="_play_button_feedback" flags=18 binds= ["unhover"]]
+[connection signal="mouse_entered" from="MainContent/Import" to="." method="_play_button_feedback" flags=18 binds= ["hover"]]
+[connection signal="mouse_exited" from="MainContent/Import" to="." method="_play_button_feedback" flags=18 binds= ["unhover"]]
+[connection signal="mouse_entered" from="MainContent/Exit" to="." method="_play_button_feedback" flags=18 binds= ["hover"]]
+[connection signal="mouse_exited" from="MainContent/Exit" to="." method="_play_button_feedback" flags=18 binds= ["unhover"]]

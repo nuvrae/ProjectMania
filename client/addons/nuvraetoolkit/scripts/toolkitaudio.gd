@@ -102,7 +102,10 @@ extends Node
 ##
 ## - A channel cannot play another audio source while it is already playing.
 ## Explicitly selecting a busy channel rejects the playback request rather
-## than interrupting its current audio.
+## than interrupting its current audio. 
+##
+## - However if you call the play_on_channel() function with the override playback
+## argument set to true, it'll bypass that limitation.
 ##
 ## - Automatic channel selection skips busy channels and attempts to find
 ## another available channel before rejecting the playback request.
@@ -110,9 +113,6 @@ extends Node
 ## - Audio sources are duplicated before being assigned to audio channels,
 ## preventing playback-specific modifications from directly affecting
 ## the original AudioStream resource.
-##
-## - The override playback parameter determines whether to override the current 
-## audio playback of the specified audio channel.
 ##
 ## - The pitch parameter determines the playback pitch of the assigned
 ## audio source. Its default value is 1.0, representing normal pitch.
@@ -334,13 +334,6 @@ func toggle_channel_playback(
 	
 	# Retrieve the reference to the channel
 	var target_channel = audio_channels[audio_group][channel_idx]
-	
-	# Exit early if the channel isn't actually active or playing anything
-	if not is_channel_busy(audio_group, channel_idx):
-		push_warning(("[Toolkit]: Channel %s: You tried toggling the playback of a channel that isn't actually active!" +
-		"Skipping operation.")
-		% channel_idx)
-		return null
 	
 	# Toggle the playback pause state of the target channel
 	target_channel.stream_paused = !target_channel.stream_paused

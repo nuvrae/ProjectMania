@@ -36,6 +36,10 @@ func _create_jukebox_playlist():
 	# Clear the existing jukebox playlist before proceeding
 	jukebox_playlist.clear()
 	
+	# Wait for the map registry to be ready before proceeding
+	if not MapManager.is_map_registry_ready:
+		await MapManager.map_registry_ready
+	
 	# Create a local copy of the map registry to preserve the original collection,
 	# then shuffle the copy to randomize the playlist for each session.
 	var registry = MapManager.map_registry.values().duplicate(true)
@@ -68,7 +72,7 @@ func _create_jukebox_playlist():
 ## USER SETTINGS:
 ## A collection of settings we're actively observing for changes.
 ## Used to filter incoming setting updates and ignore irrelevant ones.
-var observed_settings: Array = ["gui_scale"]
+var observed_settings: Array = ["gui_scale", "sound_volume"]
 
 ## USER SETTINGS:
 ## Called when the user's settings has been modified
@@ -82,9 +86,14 @@ func _on_user_settings_updated(updated_setting: String):
 	
 	# Retrieve the settings we're only interested in, don't bring bs
 	var gui_scale = ManiaUser.settings.get("visual", {}).get("gui_scale", 1.0)
+	var sound_volume = ManiaUser.settings.get("audio", {}).get("sound_volume", 1.0)
 	
 	# Apply the newly updated settings
 	_set_global_gui_scale(gui_scale)
+	ToolkitAudio.change_channel_volume("sfx", ManiaConfig.UI_SFX_CHANNEL, sound_volume)
+	ToolkitAudio.change_channel_volume("sfx", ManiaConfig.UI_HOVER_CHANNEL, sound_volume)
+	ToolkitAudio.change_channel_volume("sfx", ManiaConfig.UI_CONFIRM_CHANNEL, sound_volume)
+	ToolkitAudio.change_channel_volume("sfx", ManiaConfig.UI_ERROR_CHANNEL, sound_volume)
 #endregion
 #region DISPLAY SETTINGS
 ## UI OPERATIONS:
@@ -124,5 +133,21 @@ func _set_global_gui_scale(gui_scale: float):
 	# This also helps keep everything properly positioned on the screen
 	# and prevents UI elements from getting misplaced.
 	# This makes the parent Control node the central point for UI scaling and positioning.
+#endregion
+#region SOUND FX
+## SOUND FX:
+## Plays the specified UI hover sound effect
+## (Operation Function)
+func play_hover_sfx():
+	ToolkitAudio.play_on_channel(
+		AssetManager.sfx_library["ui-hover-sfx"], "sfx", ManiaConfig.UI_HOVER_CHANNEL, true
+	)
+## SOUND FX:
+## Plays the specified UI confirm sound effect
+## (Operation Function)
+func play_confirm_sfx():
+	ToolkitAudio.play_on_channel(
+		AssetManager.sfx_library["ui-confirm-sfx"], "sfx", ManiaConfig.UI_CONFIRM_CHANNEL, true
+	)
 #endregion
 # ===================================

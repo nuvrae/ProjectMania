@@ -77,7 +77,7 @@ extends Node
 ##
 ## - Delay can also be set directly into the parameters of each keyframe! Allowing
 ## for more flexibility between sequential and parallel keyframes! This is generally recommended
-## if you dont want parallel animations to break when a delay keyframe is placed before it.
+## if you dont want parallel animations to break.
 ##
 ## - Animation presets are resolved through the preset registry.
 ## Each registered preset defines how its parameters are interpreted
@@ -431,7 +431,7 @@ const Builder = preload("res://addons/nuvraetoolkit/scripts/resources/animationb
 ## - duration: The animation duration in seconds.
 ## - trans: The transition type used by the tween. (Tween.TransitionType)
 ## - ease: The easing mode used by the tween. (Tween.EasingType)
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ## 
 ## (Operation Function)
 func _preset_move(tween: Tween, params: Dictionary):
@@ -474,7 +474,7 @@ func _preset_move(tween: Tween, params: Dictionary):
 ## - duration: The animation duration in seconds.
 ## - trans: The transition type used by the tween.
 ## - ease: The easing mode used by the tween.
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_slide(tween: Tween, params: Dictionary):
@@ -524,7 +524,7 @@ func _preset_slide(tween: Tween, params: Dictionary):
 ## - nudge_ease: The easing mode used for the nudge animation. (Tween.EasingType)
 ## - return_trans: The transition type used for the return animation. (Tween.TransitionType)
 ## - return_ease: The easing mode used for the return animation. (Tween.EasingType)
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_nudge(tween: Tween, params: Dictionary):
@@ -623,7 +623,7 @@ func _preset_nudge(tween: Tween, params: Dictionary):
 ## - duration: The animation duration in seconds.
 ## - trans: The transition type used by the tween. (Tween.TransitionType)
 ## - ease: The easing mode used by the tween. (Tween.EasingType)
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_scale(tween: Tween, params: Dictionary):
@@ -666,7 +666,7 @@ func _preset_scale(tween: Tween, params: Dictionary):
 ## - duration: The animation duration in seconds.
 ## - trans: The transition type used by the tween. (Tween.TransitionType)
 ## - ease: The easing mode used by the tween. (Tween.EasingType)
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_rotate(tween: Tween, params: Dictionary):
@@ -724,7 +724,7 @@ func _preset_rotate(tween: Tween, params: Dictionary):
 ## - duration: The animation duration in seconds.
 ## - trans: The transition type used by the tween. (Tween.TransitionType)
 ## - ease: The easing mode used by the tween. (Tween.EasingType)
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_fade(tween: Tween, params: Dictionary):
@@ -769,7 +769,7 @@ func _preset_fade(tween: Tween, params: Dictionary):
 ## - duration: The animation duration in seconds.
 ## - trans: The transition type used by the tween. (Tween.TransitionType)
 ## - ease: The easing mode used by the tween. (Tween.EasingType)
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_orbit(tween: Tween, params: Dictionary):
@@ -834,7 +834,7 @@ func _preset_orbit(tween: Tween, params: Dictionary):
 ## - duration: The animation duration in seconds.
 ## - decay_trans: The transition type applied to the decay. (Tween.TransitionType)
 ## - decay_ease: The ease type applied to the decay. (Tween.EasingType)
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_shake(tween: Tween, params: Dictionary):
@@ -939,7 +939,7 @@ func _preset_shake(tween: Tween, params: Dictionary):
 ## - duration: Determines how long the sine wave runs.
 ## - trans: The transition type used when the wave is being interpolated. (Tween.TransitionType)
 ## - ease: The easing mode used used when the wave is being interpolated. (Tween.EasingType)
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_wave(tween: Tween, params: Dictionary):
@@ -1028,7 +1028,7 @@ func _preset_wave(tween: Tween, params: Dictionary):
 ## - duration: The animation duration in seconds.
 ## - trans: The transition type used by the tween. (Tween.TransitionType)
 ## - ease: The easing mode used by the tween. (Tween.EasingType)
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_follow_path(tween: Tween, params: Dictionary):
@@ -1149,7 +1149,7 @@ func _preset_follow_path(tween: Tween, params: Dictionary):
 ## - duration: The animation duration in seconds.
 ## - trans: The transition type used by the tween. (Tween.TransitionType)
 ## - ease: The easing mode used by the tween. (Tween.EasingType)
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_change_property(tween: Tween, params: Dictionary):
@@ -1191,7 +1191,7 @@ func _preset_change_property(tween: Tween, params: Dictionary):
 ##
 ## PARAMETERS:
 ## - target_callable: The callable to be executed.
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_emit(tween: Tween, params: Dictionary):
@@ -1223,7 +1223,7 @@ func _preset_emit(tween: Tween, params: Dictionary):
 ## - target_node: The node that has the target property.
 ## - target_property: The property to snap to the specified value to.
 ## - target_value: The specified value for the snap.
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_snap(tween: Tween, params: Dictionary):
@@ -1261,7 +1261,7 @@ func _preset_snap(tween: Tween, params: Dictionary):
 ## - target_property: The target property that will snap to the specified value before returning.
 ## - target_value: The specified value to snap and hold.
 ## - hold_duration: How long the property stays to the target value before returning to its original value.
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_hold(tween: Tween, params: Dictionary):
@@ -1318,7 +1318,7 @@ func _preset_hold(tween: Tween, params: Dictionary):
 ## - target_value: The value to interpolate towards.
 ## - duration: How long the interpolation takes.
 ## - custom_curve: The custom curve resource used to control the interpolation. (Curve)
-## - delay: The time in seconds to wait before executing the next keyframe.
+## - delay: The time in seconds to wait before executing this keyframe.
 ##
 ## (Operation Function)
 func _preset_curve(tween: Tween, params: Dictionary):
@@ -1810,4 +1810,14 @@ func _get_original_property_value(
 		"original_value": params["target_node"].get_indexed(preset_registry[preset]["target_property"])
 	}
 #endregion
+# ====================================
+
+# ========== UTILITIES ===============
+## UTILITIES:
+## Checks whether a specific animation ID is current active
+## (Utility Function)
+func is_animation_active(playback_id: String):
+	if active_animations.has(playback_id):
+		return true
+	return false
 # ====================================

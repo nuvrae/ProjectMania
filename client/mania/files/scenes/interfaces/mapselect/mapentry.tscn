@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://drsfrdcmb8pdo"]
+
+[ext_resource type="Script" uid="uid://b2rx63y7eavgx" path="res://mania/files/scenes/interfaces/mapselect/mapentry.gd" id="1_gmx1m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8jvep"]
+bg_color = Color(0, 0, 0, 0.8117647)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25882354, 0.80784315, 0.78039217, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gmx1m"]
+bg_color = Color(0.13725491, 0.13725491, 0.13725491, 0.827451)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25882354, 0.80784315, 0.78039217, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkpgd"]
+bg_color = Color(0.06666667, 0.06666667, 0.06666667, 0.84313726)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25882354, 0.80784315, 0.78039217, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i0r5g"]
+bg_color = Color(0, 0, 0, 0.8117647)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MapEntry" type="Button" unique_id=443700127]
+custom_minimum_size = Vector2(650, 180)
+offset_right = 8.0
+offset_bottom = 8.0
+offset_transform_enabled = true
+offset_transform_visual_only = false
+theme_override_styles/normal = SubResource("StyleBoxFlat_8jvep")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gmx1m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jkpgd")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_i0r5g")
+script = ExtResource("1_gmx1m")
+
+[node name="Margins" type="MarginContainer" parent="." unique_id=1104275531]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="EntryContainer" type="HBoxContainer" parent="Margins" unique_id=436704812]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MapCover" type="TextureRect" parent="Margins/EntryContainer" unique_id=77671668]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+
+[node name="MapData" type="VBoxContainer" parent="Margins/EntryContainer" unique_id=1945446573]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MapTitle" type="Label" parent="Margins/EntryContainer/MapData" unique_id=1315459677]
+custom_minimum_size = Vector2(450, 0)
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "TITLE"
+max_lines_visible = 1
+
+[node name="MapCharter" type="Label" parent="Margins/EntryContainer/MapData" unique_id=1847818028]
+custom_minimum_size = Vector2(450, 0)
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.63648045, 0.63648045, 0.63648045, 1)
+theme_override_font_sizes/font_size = 20
+text = "by Charter"
+clip_text = true
+max_lines_visible = 1
+
+[node name="SongCredits" type="Label" parent="Margins/EntryContainer/MapData" unique_id=1174598864]
+custom_minimum_size = Vector2(450, 0)
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55029315, 0.5502932, 0.550293, 1)
+theme_override_font_sizes/font_size = 20
+text = "song name, by author"
+autowrap_mode = 3
+max_lines_visible = 2

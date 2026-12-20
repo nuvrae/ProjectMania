@@ -21,9 +21,9 @@ var stage_registry: Dictionary = {
 		"z_index": ManiaConfig.Z_PROFILE_MENU,
 		"init_methods": [],
 	},
-	"projectsmenu": {
+	"editormenu": {
 		"resource": null,
-		"z_index": ManiaConfig.Z_PROJECTS_MENU,
+		"z_index": ManiaConfig.Z_EDITOR_MENU,
 		"init_methods": [],
 	},
 	"settings": {
@@ -32,7 +32,7 @@ var stage_registry: Dictionary = {
 		"init_methods": [],
 	},
 	"mapselect": {
-		"resource": null,
+		"resource": load("res://mania/files/scenes/interfaces/mapselect/mapselect.tscn"),
 		"z_index": ManiaConfig.Z_MAP_SELECT,
 		"init_methods": [],
 	},
@@ -61,6 +61,11 @@ var stage_registry: Dictionary = {
 	"globaloverlay": {
 		"resource": load("res://mania/files/scenes/shared/globaloverlay.tscn"),
 		"z_index": ManiaConfig.Z_GLOBALOVERLAY,
+		"init_methods": []
+	},
+	"navigationbar": {
+		"resource": load("res://mania/files/scenes/shared/navigationbar.tscn"),
+		"z_index": ManiaConfig.Z_NAVIGATIONBAR,
 		"init_methods": []
 	},
 	

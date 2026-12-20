@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dnp0s4rpeadcb"]
+
+[ext_resource type="Script" uid="uid://dyh8wh306wy0y" path="res://mania/files/scenes/interfaces/mapselect/mapselect.gd" id="1_f7rj4"]
+
+[node name="MapSelect" type="Control" unique_id=884114758]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1920.0
+offset_right = 1920.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_position = Vector2(1920, 0)
+offset_transform_visual_only = false
+mouse_filter = 2
+script = ExtResource("1_f7rj4")
+
+[node name="MapsContainer" type="CenterContainer" parent="." unique_id=1342519950]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1278.0
+offset_top = 170.0
+offset_bottom = -170.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(0.9, 0.9)
+pivot_offset_ratio = Vector2(1, 0.5)
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true

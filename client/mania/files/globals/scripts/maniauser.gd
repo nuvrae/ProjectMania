@@ -99,9 +99,9 @@ func _load_user_settings():
 ## Updates a user setting through its dictionary path and broadcasts
 ## the changes to the rest of the game.
 ## The path is structured and divided with "/"
-## Examples are "audio:music_volume", "visual:show_bg"
-## (Core Function)
-func change_user_settings(setting_path: String, new_value: Variant):
+## Examples are "audio/music_volume", "visual/show_bg"
+## (Utility Function)
+func change_user_setting(setting_path: String, new_value: Variant):
 	# Split the setting path into individual dictionary keys
 	var path_keys = setting_path.split("/")
 	var target_dictionary = settings
@@ -134,5 +134,36 @@ func change_user_settings(setting_path: String, new_value: Variant):
 	
 	# Save the newly updated settings to storage
 	ToolkitUtilities.save_json(settings, PathRegistry.USER_SETTINGS)
+## DATA MANAGEMENT:
+## Returns the value of a specified user setting using its dictionary path.
+## The path is structured and divided with "/"
+## Examples are "audio/music_volume", "visual/show_bg"
+## (Utility Function)
+func get_user_setting(setting_path: String) -> Variant:
+	# Split the setting path into individual dictionary keys
+	var path_keys = setting_path.split("/")
+	var target_dictionary = settings
+	
+	# Traverse the dictionary until we reach the target setting we want to modify
+	for key_index in range(path_keys.size() - 1):
+		var key = path_keys[key_index]
+	
+		# Ensure the current dictionary contains the key before going into the next nested dictionary
+		if target_dictionary is Dictionary and target_dictionary.has(key):
+			target_dictionary = target_dictionary[key]
+		else:
+			push_error(("[Project.Mania]: Failed to change the user setting from the path '%s'! " + 
+			"It appears to be invalid! Check for any typos!") % setting_path)
+			return null
+	
+	# Validate the target setting to see if it actually exists 
+	if target_dictionary.has(path_keys[-1]):
+		# Return the value of the specified user setting
+		return target_dictionary[path_keys[-1]]
+	# If it doesn't return and push an error
+	else:
+		push_error(("[Project.Mania]: Failed to change the user setting from the path '%s'! " + 
+		"It appears to be nonexistent! Check for any typos!") % path_keys[-1])
+		return null
 #endregion
 # ==================================

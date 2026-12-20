@@ -13,6 +13,16 @@ extends Node
 var map_registry: Dictionary = {}
 # =================================
 
+# =========== STATES ==============
+## Tracks whether the map registry is ready for runtime use
+var is_map_registry_ready: bool = false
+# =================================
+
+# ========== SIGNALS ==============
+## A notifier that runs whenever the map registry is ready for runtime use
+signal map_registry_ready
+# =================================
+
 # ========== FUNCTIONS =============
 # GENERAL FUNCTIONS:
 func _init():
@@ -55,6 +65,13 @@ func _initialize_map_registry():
 		
 		# Register map to the map registry
 		register_map(map_id)
+	
+	# Sort the map registry
+	_sort_map_registry()
+	
+	# Notify the entire game that the map registry is now ready
+	map_registry_ready.emit()
+	is_map_registry_ready = true
 ## INITIALIZATION:
 ## Ensures all maps registered in the map registry are valid and isn't outdated.
 ## (Core Function)
@@ -105,10 +122,19 @@ func _ensure_map_registry():
 		# Retrieve the map ID from the name of the map's folder and convert it to an integer value
 		var map_id = int(file_path.get_base_dir().get_file())
 		
-		# Register the map
-		# (Register map already handles duplicate map registration and will only
-		# add any maps that isn't registered yet)
-		register_map(map_id)
+		# Check whether this map is registered in the map registry
+		if map_registry.has(map_id):
+			continue
+		# Otherwise add the map to the map registry
+		else:
+			register_map(map_id)
+	
+	# Sort the map registry
+	_sort_map_registry()
+	
+	# Notify the entire game that the map registry is now ready
+	map_registry_ready.emit()
+	is_map_registry_ready = true
 #endregion
 
 #region REGISTRATION
@@ -131,7 +157,6 @@ func register_map(map_id: Variant):
 	if map_id is int:
 		map_path = PathRegistry.BUNDLED_MAPS.path_join( str(map_id) )
 		map_type = &"bundled"
-		print(map_type)
 	elif map_id is String:
 		map_path = PathRegistry.IMPORTED_MAPS.path_join(map_id)
 		map_type = &"imported"
@@ -184,6 +209,41 @@ func unregister_map(map_id: Variant):
 	map_registry.erase(map_id)
 	# Save and update the map registry file in storage
 	_save_map_registry()
+#endregion
+#region SORTING
+## SORTING:
+## Sorts the map registry by prioritizing numerical IDs before alphabetical IDs.
+## (Utility Function)
+func _sort_map_registry():
+	# Store the resulting sorted registry
+	var sorted_registry: Dictionary
+	
+	# Retrieve all the registered map IDs inside the map registry
+	var map_ids = map_registry.keys()
+	
+	# Sort all the map IDs based on their corresponding map entries
+	map_ids.sort_custom(
+		func(id_a, id_b):
+			return _sort_map_entries(map_registry[id_a], map_registry[id_b])
+	)
+	
+	# Now we reconstruct the sorted registry
+	for id in map_ids:
+		sorted_registry[id] = map_registry[id]
+	
+	# Replace the original registry with the sorted registry
+	map_registry = sorted_registry
+## SORTING:
+## Sorts map entries by prioritizing bundled maps before imported maps,
+## then alphabetically by their map titles.
+## (Utility Function)
+func _sort_map_entries(map_a: Dictionary, map_b: Dictionary) -> bool:
+	# Prioritize bundled maps
+	if map_a["type"] != map_b["type"]:
+		return map_a["type"] == "bundled"
+	
+	# Sort maps alphabetically by their titles
+	return map_a["manifest"]["title"].nocasecmp_to(map_b["manifest"]["title"]) < 0
 #endregion
 # ==================================
 

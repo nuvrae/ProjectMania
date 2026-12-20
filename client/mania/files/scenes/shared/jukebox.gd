@@ -19,6 +19,8 @@ extends Control
 # ========== STATE ==============
 ## Tracks the index of the song currently active in the jukebox's playlist
 var current_jukebox_song_idx: int = -1
+## Tracks the playback progress of the song currently active in the jukebox's playlist
+var current_jukebox_song_progress: float = 0.0
 ## Track whether the playback slider is currently being dragged
 var is_playback_being_dragged: bool = false
 ## Track the current paused state of the jukebox's assigned music channel
@@ -91,10 +93,10 @@ func _display_song_progress():
 		return
 	
 	# Retrieve the playback progress of the current active song track
-	var playback_progress = ToolkitAudio.get_playback_progress("music", ManiaConfig.JUKEBOX_CHANNEL)
+	current_jukebox_song_progress = ToolkitAudio.get_playback_progress("music", ManiaConfig.JUKEBOX_CHANNEL)
 	# Only display that retrieved progress if our slider isn't being dragged
 	if not is_playback_being_dragged:
-		playback_slider.set_value_no_signal(playback_progress)
+		playback_slider.set_value_no_signal(current_jukebox_song_progress)
 #endregion
 #region JUKEBOX
 ## JUKEBOX:

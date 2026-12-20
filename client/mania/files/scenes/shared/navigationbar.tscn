@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://bq4unfkl6nimx"]
+
+[ext_resource type="Script" uid="uid://dxn52vu6h0ox8" path="res://mania/files/scenes/shared/navigationbar.gd" id="1_yht3i"]
+[ext_resource type="Texture2D" uid="uid://c3la6vha60e6e" path="res://mania/files/assets/textures/placeholder.png" id="2_u2lf4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fuh0a"]
+bg_color = Color(0, 0, 0, 0.73333335)
+border_width_bottom = 2
+border_color = Color(0.38431373, 0.38431373, 0.38431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_44lj0"]
+content_margin_left = 20.0
+content_margin_right = 4.0
+bg_color = Color(0.16078432, 0.16078432, 0.16078432, 0.73333335)
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h8h8g"]
+content_margin_left = 20.0
+content_margin_right = 4.0
+bg_color = Color(0.18431373, 0.18431373, 0.18431373, 0.72156864)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jmefc"]
+content_margin_left = 20.0
+content_margin_right = 4.0
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.7058824)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dndy3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7oq8d"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r01nu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dbkwc"]
+content_margin_left = 120.0
+content_margin_right = 120.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_color = Color(0.38431373, 0.38431373, 0.38431373, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8k276"]
+content_margin_left = 120.0
+content_margin_right = 120.0
+bg_color = Color(0.18359044, 0.18359044, 0.18359044, 0.72156864)
+border_width_left = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l4bn2"]
+content_margin_left = 120.0
+content_margin_right = 120.0
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.59607846)
+border_width_left = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[node name="NavigationBar" type="Control" unique_id=1374132927]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_yht3i")
+
+[node name="NavigationBar" type="Panel" parent="." unique_id=513158549]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -72.5
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fuh0a")
+
+[node name="Buttons" type="HBoxContainer" parent="NavigationBar" unique_id=1801745040]
+layout_mode = 0
+offset_left = 11.0
+offset_right = 940.5
+offset_bottom = 72.5
+theme_override_constants/separation = 0
+
+[node name="Settings" type="Button" parent="NavigationBar/Buttons" unique_id=153475125 groups=["NavigationButtons"]]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/icon_max_width = 27
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_44lj0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h8h8g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jmefc")
+text = "Settings"
+icon = SubResource("AtlasTexture_dndy3")
+
+[node name="Home" type="Button" parent="NavigationBar/Buttons" unique_id=1734927687 groups=["NavigationButtons"]]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/icon_max_width = 27
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_44lj0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h8h8g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jmefc")
+text = "Home"
+icon = SubResource("AtlasTexture_7oq8d")
+
+[node name="Editor" type="Button" parent="NavigationBar/Buttons" unique_id=747063359 groups=["NavigationButtons"]]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_constants/icon_max_width = 27
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_44lj0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h8h8g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jmefc")
+text = "Editor"
+icon = SubResource("AtlasTexture_r01nu")
+
+[node name="UserAccount" type="Button" parent="NavigationBar" unique_id=1344789946 groups=["NavigationButtons"]]
+custom_minimum_size = Vector2(375, 0)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_bottom = 72.5
+grow_horizontal = 0
+theme_override_constants/h_separation = 15
+theme_override_constants/icon_max_width = 45
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_dbkwc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8k276")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l4bn2")
+text = "Username"
+icon = ExtResource("2_u2lf4")
+alignment = 0
+
+[connection signal="mouse_entered" from="NavigationBar/Buttons/Settings" to="." method="_play_button_feedback" flags=18 binds= ["hover"]]
+[connection signal="mouse_entered" from="NavigationBar/Buttons/Home" to="." method="_play_button_feedback" flags=18 binds= ["hover"]]
+[connection signal="pressed" from="NavigationBar/Buttons/Home" to="." method="_handle_mainmenu_actions" flags=18]
+[connection signal="mouse_entered" from="NavigationBar/Buttons/Editor" to="." method="_play_button_feedback" flags=18 binds= ["hover"]]
+[connection signal="mouse_entered" from="NavigationBar/UserAccount" to="." method="_play_button_feedback" flags=18 binds= ["hover"]]

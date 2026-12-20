@@ -10,6 +10,10 @@ extends Node
 var asset_registry: Dictionary = {}
 # ====================================
 
+# ========== LIBRARIES ==============
+var sfx_library: Dictionary = {}
+# ===================================
+
 # ========== FUNCTIONS =============
 # GENERAL FUNCTIONS:
 func _enter_tree():
@@ -63,6 +67,24 @@ func _load_assets():
 				# Load supported Godot resources and store them in the asset hierarchy
 				else:
 					current_dictionary[level_name.get_basename()] = load(file_path)
+	
+	# Populate the asset libraries for runtime use
+	_load_sfx_library()
+## LOADING:
+## Loads all registered sound effects into the SFX library
+## (Operation Function)
+func _load_sfx_library():
+	# Ensure the sound asset registry exists before proceeding
+	if not asset_registry.has("sounds"):
+		push_warning("[Project.Mania]: Uh-oh! It appears that we've failed to locate the 'sounds' " +
+		"folder in the asset registry! This could be because the folder doesn't " +
+		"exist or simply doesn't contain any audio files.")
+		return
+	
+	# Register each loaded sound effect in the SFX library
+	for sfx_id in asset_registry["sounds"]:
+		var audio_stream = asset_registry["sounds"][sfx_id]
+		sfx_library[sfx_id] = audio_stream
 #endregion
 #region APPLICATION
 

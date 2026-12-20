@@ -13,6 +13,16 @@ extends Node
 var skin_registry: Dictionary = {}
 # =================================
 
+# =========== STATES ==============
+## Tracks whether the skin registry is ready for runtime use
+var is_skin_registry_ready: bool = false
+# =================================
+
+# ========== SIGNALS ==============
+## A notifier that runs whenever the skin registry is ready for runtime use
+signal skin_registry_ready
+# =================================
+
 # ========== FUNCTIONS =============
 # GENERAL FUNCTIONS:
 func _init():
@@ -55,6 +65,13 @@ func _initialize_skin_registry():
 		
 		# Register skin to the skin registry
 		register_skin(skin_id)
+	
+	# Sort the skin registry
+	_sort_skin_registry()
+	
+	# Notify the entire game that the skin registry is now ready
+	skin_registry_ready.emit()
+	is_skin_registry_ready = true
 ## INITIALIZATION:
 ## Ensures all skins registered in the skin registry are valid and isn't outdated.
 ## (Core Function)
@@ -105,10 +122,19 @@ func _ensure_skin_registry():
 		# Retrieve the skin ID from the name of the skin's folder and convert it to an integer value
 		var skin_id = int(file_path.get_base_dir().get_file())
 		
-		# Register the skin
-		# (Register skin already handles duplicate skin registration and will only
-		# add any skins that isn't registered yet)
-		register_skin(skin_id)
+		# Check whether this skin is registered in the skin registry
+		if skin_registry.has(skin_id):
+			continue
+		# Otherwise add the skin to the skin registry
+		else:
+			register_skin(skin_id)
+	
+	# Sort the skin registry
+	_sort_skin_registry()
+	
+	# Notify the entire game that the skin registry is now ready
+	skin_registry_ready.emit()
+	is_skin_registry_ready = true
 #endregion
 
 #region REGISTRATION
@@ -183,6 +209,41 @@ func unregister_skin(skin_id: Variant):
 	skin_registry.erase(skin_id)
 	# Save and update the skin registry file in storage
 	_save_skin_registry()
+#endregion
+#region SORTING
+## SORTING:
+## Sorts the skin registry by prioritizing numerical IDs before alphabetical IDs.
+## (Utility Function)
+func _sort_skin_registry():
+	# Store the resulting sorted registry
+	var sorted_registry: Dictionary
+	
+	# Retrieve all the registered skin IDs inside the skin registry
+	var skin_ids = skin_registry.keys()
+	
+	# Sort all the skin IDs based on their corresponding skin entries
+	skin_ids.sort_custom(
+		func(id_a, id_b):
+			return _sort_skin_entries(skin_registry[id_a], skin_registry[id_b])
+	)
+	
+	# Now we reconstruct the sorted registry
+	for id in skin_ids:
+		sorted_registry[id] = skin_registry[id]
+	
+	# Replace the original registry with the sorted registry
+	skin_registry = sorted_registry
+## SORTING:
+## Sorts skin entries by prioritizing bundled skins before imported skins,
+## then alphabetically by their skin titles.
+## (Utility Function)
+func _sort_skin_entries(skin_a: Dictionary, skin_b: Dictionary) -> bool:
+	# Prioritize bundled skins
+	if skin_a["type"] != skin_b["type"]:
+		return skin_a["type"] == "bundled"
+	
+	# Sort skins alphabetically by their titles
+	return skin_a["manifest"]["title"].nocasecmp_to(skin_b["manifest"]["title"]) < 0
 #endregion
 # ==================================
 

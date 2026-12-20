@@ -8,9 +8,9 @@ extends Node
 
 # ========== DISPLAY =============
 ## The maximum limit the game could ever scale up to.
-const MAXIMUM_GUI_SCALE: float = 1.1
+const MAXIMUM_GUI_SCALE: float = 1.0
 ## The minimum limit the game could ever scale down to.
-const MINIMUM_GUI_SCALE: float = 0.5
+const MINIMUM_GUI_SCALE: float = 0.9
 # ================================
 
 # ======= AUDIO ROUTING ==========
@@ -22,6 +22,9 @@ const JUKEBOX_CHANNEL: int = 0
 const GAMEPLAY_MUSIC_CHANNEL: int = 1
 # SFX:
 const UI_SFX_CHANNEL: int = 0
+const UI_HOVER_CHANNEL: int = 1
+const UI_CONFIRM_CHANNEL: int = 2
+const UI_ERROR_CHANNEL: int = 3
 # ================================
 
 # ======= Z_INDEX ROUTING =========
@@ -30,13 +33,14 @@ const UI_SFX_CHANNEL: int = 0
 ## ensuring consistent and organized z_index routing across Project.Mania.
 # SHARED:
 const Z_JUKEBOX: int = 100
-const Z_MUSIC_VISUALIZER: int = 1
+const Z_MUSIC_VISUALIZER: int = 20
 const Z_BACKGROUND: int = 0
 const Z_GLOBALOVERLAY: int = 2
+const Z_NAVIGATIONBAR: int = 99
 # INTERFACES:
 const Z_MAIN_MENU: int = 10
 const Z_PROFILE_MENU: int = 15
-const Z_PROJECTS_MENU: int = 15
+const Z_EDITOR_MENU: int = 15
 const Z_SETTINGS: int = 200
 const Z_MAP_SELECT: int = 15
 const Z_TITLESCREEN: int = 5
@@ -73,4 +77,42 @@ const BOP_MAX_MAGNITUDE: float = 1.0 # The magnitude at which the visualizer rea
 const BOP_INTENSITY: float = 8.0 # How strongly the bop responds to magnitude levels
 const BOP_MIN_SCALE_MULTIPLIER: float = 1.08 # The minimum scale multiplier applied during a bop
 const BOP_MAX_SCALE_MULTIPLIER: float = 1.1 # The maximum scale multiplier applied during a bop
+# ===========================================
+
+# ============ LOOKUP TABLES ================
+## LOOKUP TABLES:
+## - Predefined lookup tables containing configuration values and property mappings.
+# SELECTION FALLOFF:
+const SELECTION_FALLOFF: Dictionary = {
+	"0_distance": {
+		"opacity": 1.0,
+		"horizontal_offset": 0.0,
+		"vertical_offset": 0.0,
+		"scale": Vector2(1.2, 1.2)
+	},
+	"1_distance": {
+		"opacity": 0.9,
+		"horizontal_offset": 46.8,
+		"vertical_offset": 211.3,
+		"scale": Vector2.ONE
+	},
+	"2_distance": {
+		"opacity": 0.64,
+		"horizontal_offset": 178.6,
+		"vertical_offset": 383.0,
+		"scale": Vector2.ONE
+	},
+	"3_distance": {
+		"opacity": 0.0,
+		"horizontal_offset": 370.6,
+		"vertical_offset": 483.0,
+		"scale": Vector2.ONE
+	},
+	"far_distance": {
+		"opacity": 0.0,
+		"horizontal_offset": 586.8,
+		"vertical_offset": 492.4,
+		"scale": Vector2.ZERO
+	},
+}
 # ===========================================

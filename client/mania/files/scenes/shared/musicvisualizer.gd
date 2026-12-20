@@ -32,6 +32,9 @@ func _process(delta):
 	# Rotate the visualizer
 	bars_container.rotation += ManiaConfig.BARS_ROTATION_SPEED * delta
 	_animate_bars()
+	# Ensure that while the player is at the map select screen
+	# the visualizer is always off screen
+	ensure_visualizer_offscreen()
 
 # CUSTOM FUNCTIONS:
 #region MUSIC VISUALIZER
@@ -175,5 +178,29 @@ func _start_bopping():
 		
 		# Wait for the next frame before running the entire loop again
 		await get_tree().process_frame
+#endregion
+#region UI
+## UI:
+## Ensures that the music visualizer is positioned off screen regardless of
+## any screen size while the player is in the map select screen.
+## (Operation Function)
+func ensure_visualizer_offscreen():
+	return
+	
+	# Only proceed if the player is at the map select screen
+	if not ManiaCore.current_hub_screen == "mapselect":
+		return
+	# Only proceed once the transition is done playing
+	if ToolkitAnimator.is_animation_active("transition_enter_mapselect"):
+		return
+	
+	# Retrieve the value of the player's gui scale setting
+	var gui_scale = ManiaUser.get_user_setting("visual/gui_scale")
+	# Retrieve the current screen size of the player to 
+	# ensure the music visualizer will be fully off screen
+	var offscreen_position = -get_viewport().get_visible_rect().size.x / gui_scale
+	
+	# Now apply the calculated offscreen position
+	position.x = offscreen_position
 #endregion
 # =======================================

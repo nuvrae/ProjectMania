@@ -28,13 +28,14 @@ ToolkitAnimator="*uid://basur3bfmggjd"
 ToolkitUtilities="*uid://1om3idlkhte0"
 PathRegistry="*uid://b0l111kov4f36"
 StageRegistry="*uid://dclimiwpapsq1"
-ManiaConfig="*uid://d1dk2xiu32x0v"
 ManiaConstant="*uid://ceq6628bvioks"
 AssetManager="*uid://d2h52noogmt4v"
-SkinManager="*uid://b7w4dp25fo62h"
+ManiaConfig="*uid://d1dk2xiu32x0v"
 MapManager="*uid://mg5hbeqk7mb7"
+SkinManager="*uid://b7w4dp25fo62h"
 ManiaCore="*uid://c3ep708nhi2ew"
 ManiaUser="*uid://dmt8agwqm2iha"
+ManiaTransition="*uid://dicvosfix7qkc"
 
 [display]
 
@@ -106,9 +107,9 @@ JUKEBOX_PLAY={
 "meta_pressed": false,
 "pressed": false,
 "keycode": 0,
-"physical_keycode": 4194309,
+"physical_keycode": 32,
 "key_label": 0,
-"unicode": 0,
+"unicode": 32,
 "location": 0,
 "echo": false,
 "script": null
@@ -136,6 +137,10 @@ GAME_START={
 "script": null
 ), null]
 }
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
 
 [physics]
 

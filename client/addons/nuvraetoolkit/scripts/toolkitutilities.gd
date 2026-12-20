@@ -116,6 +116,9 @@ extends Node
 ## - Load a WAV audio file:
 # var audio = ToolkitUtilities.load_audio("res://audio/effect.wav")
 ##
+## - Load a PNG file
+# var texture = ToolkitUtilities.load_texture("res://image/image.png")
+##
 ## IMPORTANT:
 ## - Directory scanning functions return an empty Array if the specified
 ## directory cannot be opened or contains no matching files.
@@ -165,7 +168,13 @@ extends Node
 ## get_property_list().
 ##
 ## - load_audio() currently supports MP3, OGG Vorbis, and WAV files.
-## Unsupported formats or failed loading operations return null.
+## Unsupported formats or failed loading operations return a null value.
+##
+## - load_texture() returns a usable Texture2D after a successful loading operation.
+## If it failed it simply returns a null value.
+##
+## - By default, load_texture() uses cubic interpolation to resize an image.
+## but you can specify the specific interpolation method to use in its parameters.
 ##
 ## - MP3 and OGG Vorbis looping is configured through the loaded
 ## AudioStream resource's built-in loop property.
@@ -345,7 +354,7 @@ func has_property(target_node: Node, property_name: StringName) -> bool:
 		return true
 	# Return false if no matching property is found
 	return false
-## HELPER FUNCTIONS:
+## UTILITIES:
 ## Loads an audio file and converts it into a usable AudioStream resource.
 ## Supports MP3, OGG Vorbis, and WAV audio formats.
 ## (Helper Function)
@@ -405,5 +414,45 @@ func load_audio(file_path: String, looping: bool = false) -> Variant:
 	
 	# Return null if the format is unsupported
 	return null
+## UTILITIES:
+## Loads an image file and converts it into a usable Texture2D resource.
+## If a maximum texture size is specified, it resizes the image file to fit within it.
+## (NOTE: Returns null if it failed to load or convert the image file)
+## (Helper Function)
+func load_texture(
+	image_path: String, 
+	max_size: Vector2 = Vector2.ZERO,
+	size_interpolation: Image.Interpolation = Image.INTERPOLATE_CUBIC
+) -> Variant:
+	# Ensure the requested image file exists before attempting to load it
+	if not FileAccess.file_exists(image_path):
+		push_error(("[Project.Mania]: It appears that you tried loading a nonexistent image! " +
+		"We found no image file inside the path '%s'.") % image_path)
+		return null
+	
+	# Store the loaded image as a Texture2D
+	var loaded_texture: Texture2D
+	
+	# Load the image file into an Image resource
+	var source_image = Image.load_from_file(image_path)
+	
+	# If a maximum texture size is specified, resize the image to fit within it
+	if max_size != Vector2.ZERO:
+		# Retrieve the original image dimensions
+		var image_size = source_image.get_size()
+		
+		# Clamp the image dimensions to the specified maximum size
+		var resized_width: int = int( clamp(image_size.x, 0, max_size.x) )
+		var resized_height: int = int( clamp(image_size.y, 0, max_size.y) )
+		
+		# Resize the image using cubic interpolation
+		source_image.resize(
+			resized_width, resized_height, size_interpolation)
+	
+	# Convert the processed image into an ImageTexture
+	loaded_texture = ImageTexture.create_from_image(source_image)
+	
+	# Return the resulting texture
+	return loaded_texture
 #endregion
 # ==========================================
